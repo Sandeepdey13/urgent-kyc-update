@@ -49,9 +49,6 @@ body[data-theme="paper"] { background: #f2f2f2; }
 #banner .heart { transform: rotate(var(--r)); }
 body[data-theme="paper"] #banner .words { fill: #111; stroke: #111; filter: drop-shadow(0 0 6px #fff); }
 body[data-theme="paper"] #banner .string { stroke: #333; }
-@media (orientation: portrait) {
-  #banner { top: 13vh; left: 7vw; width: 86vw; }
-}
 
 @keyframes banner-in {
   from { opacity: 0; transform: translateY(-30px); }
@@ -301,6 +298,15 @@ window.PORTRAIT_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
     offsetX = stage.x + (stage.w - cols * cellW) / 2;
     offsetY = W >= H ? stage.y + stage.h * 0.04 : stage.y + (stage.h - rows * cellH) / 2;
     mouseRadius = Math.max(100, stage.h * 0.16);
+
+    // Keep the anniversary banner inside the dark area above her head, in portrait space.
+    const banner = document.getElementById("banner");
+    if (banner) {
+      const pw = cols * cellW, ph = rows * cellH;
+      banner.style.left = offsetX + pw * 0.5 + "px";
+      banner.style.top = offsetY + ph * 0.11 + "px";
+      banner.style.width = pw * 0.47 + "px";
+    }
 
     // Shrink the photo to one pixel per character and read the pixels.
     const off = document.createElement("canvas");
